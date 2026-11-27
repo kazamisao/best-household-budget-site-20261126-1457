@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanggal Napas — a household budget by the day, not by the month</title>
+<meta name="description" content="A Rotterdam household budget that runs on dates, not totals: the month is €860 in surplus, yet the account is under water for 22 days. See exactly when, why, and what buffer fixes it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">A household budget by the day, not by the month</p>
+  <h1>Tanggal Napas</h1>
+  <p class="standfirst">Sari &amp; Jeroen, Kanaalstraat, Rotterdam — November 2026. The month ends
+  <strong>€860 in surplus</strong>, yet the account is under water for <strong>22 days</strong>,
+  because the rent leaves on the 3rd and the first income arrives on the 12th. This site runs on
+  dates, not totals: every page below is computed from the same dated transactions, and moving a
+  date anywhere moves the whole month.</p>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#/kalender" data-route="kalender">Kalender</a>
+    <a href="#/pengeluaran" data-route="pengeluaran">Pengeluaran</a>
+    <a href="#/tagihan" data-route="tagihan">Tagihan</a>
+    <a href="#/cadangan" data-route="cadangan">Cadangan</a>
+    <a href="#/skenario" data-route="skenario">Uji Skenario</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer class="colophon">
+  <p>Every figure is computed in your browser from the dated transactions on the Tagihan page —
+  no totals are typed anywhere. Change a bill's date and the calendar, the warnings and the
+  buffer all follow. Amounts in euro, November 2026, 30 days.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

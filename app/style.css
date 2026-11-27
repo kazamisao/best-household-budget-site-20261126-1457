@@ -1,0 +1,236 @@
+/* Tanggal Napas — ivory paper, midnight ink, timetable calm.
+   Orange is income, brick red is a balance under water. Figures are
+   monospace so a column of them reads like a ledger. */
+
+:root {
+  --paper: #f7f1e1;
+  --paper-deep: #efe5cd;
+  --ink: #1d2a4a;
+  --ink-soft: #46536e;
+  --line: #d8cba6;
+  --income: #e86a17;
+  --danger: #b3402a;
+  --danger-bg: #f6ddd2;
+  --good: #2e6e46;
+  --card: #fffdf4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+}
+
+.masthead, main, .colophon {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  color: var(--income);
+  margin: 28px 0 4px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+h1 {
+  font-size: 54px;
+  margin: 0 0 8px;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.standfirst { font-size: 18px; max-width: 46em; color: var(--ink); }
+.standfirst strong { color: var(--danger); }
+.standfirst strong:first-of-type { color: var(--good); }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-top: 3px double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 0;
+  margin: 18px 0 8px;
+}
+
+.tabs a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 14px;
+  font-size: 17px;
+  border-radius: 3px;
+}
+
+.tabs a:hover { background: var(--paper-deep); }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+h2 { font-size: 30px; margin: 22px 0 6px; }
+h3 { font-size: 20px; margin: 18px 0 6px; }
+.lede { font-size: 17px; max-width: 44em; color: var(--ink-soft); }
+
+.num, .stat b, td.n, .cal-bal, .cal-net { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* Stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--ink);
+  padding: 12px 14px;
+}
+
+.stat.bad { border-top-color: var(--danger); }
+.stat.good { border-top-color: var(--good); }
+.stat b { display: block; font-size: 30px; line-height: 1.1; }
+.stat.bad b { color: var(--danger); }
+.stat.good b { color: var(--good); }
+.stat span { font-size: 14px; color: var(--ink-soft); }
+
+/* Balance line */
+.chart {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px;
+  margin: 14px 0;
+}
+.chart svg { width: 100%; height: auto; display: block; }
+.chart figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+/* Calendar */
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 12px 0 20px;
+}
+.cal-head {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 4px 0;
+}
+.cal-day {
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-height: 86px;
+  padding: 6px 7px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cal-day:hover { border-color: var(--ink); }
+.cal-day.blank { background: transparent; border: none; cursor: default; }
+.cal-day.under { background: var(--danger-bg); border-color: var(--danger); }
+.cal-day .d { font-size: 13px; color: var(--ink-soft); }
+.cal-bal { font-size: 15px; font-weight: 700; }
+.cal-day.under .cal-bal { color: var(--danger); }
+.cal-net { font-size: 11.5px; color: var(--ink-soft); }
+.cal-net.in { color: var(--income); }
+.cal-net.out { color: var(--danger); }
+.cal-day[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: -1px; }
+
+.day-detail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ink);
+  padding: 12px 16px;
+  margin: 0 0 22px;
+}
+.day-detail.under { border-left-color: var(--danger); }
+
+/* Tables and bars */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 20px; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; font-size: 15.5px; }
+th { background: var(--paper-deep); font-family: ui-monospace, Menlo, monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+td.n, th.n { text-align: right; }
+tr.total td { font-weight: 700; border-top: 3px double var(--ink); }
+
+.bar-row { display: grid; grid-template-columns: 130px 1fr 90px; align-items: center; gap: 10px; margin: 5px 0; font-size: 15px; }
+.bar-track { background: var(--paper-deep); height: 18px; }
+.bar-fill { background: var(--ink); height: 100%; }
+.bar-fill.hot { background: var(--danger); }
+.bar-row .num { text-align: right; }
+
+/* Forms and buttons */
+input[type="number"] {
+  width: 64px;
+  font: inherit;
+  font-family: ui-monospace, Menlo, monospace;
+  padding: 3px 6px;
+  border: 1px solid var(--ink-soft);
+  background: #fff;
+  color: var(--ink);
+}
+input[type="range"] { width: 260px; accent-color: var(--ink); }
+
+.btn {
+  font: inherit;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin: 0 6px 8px 0;
+}
+.btn:hover { background: var(--paper-deep); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.warn {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  border-left: 5px solid var(--danger);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 16px;
+}
+.ok {
+  background: #e2efe4;
+  border: 1px solid var(--good);
+  border-left: 5px solid var(--good);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 16px;
+}
+.warn a, .ok a { color: inherit; font-weight: 700; }
+
+.progress { background: var(--paper-deep); height: 22px; margin: 8px 0; }
+.progress > div { background: var(--good); height: 100%; }
+
+.colophon {
+  border-top: 3px double var(--ink);
+  margin-top: 26px;
+  padding-top: 10px;
+  padding-bottom: 30px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 38px; }
+  .cal-day { min-height: 62px; padding: 4px; }
+  .cal-bal { font-size: 12px; }
+  .cal-net { display: none; }
+  .bar-row { grid-template-columns: 96px 1fr 76px; font-size: 13.5px; }
+  th, td { font-size: 13.5px; padding: 5px 6px; }
+}

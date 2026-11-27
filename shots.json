@@ -1,0 +1,9 @@
+{
+  "base_url": "http://127.0.0.1:8792",
+  "shots": [
+    { "file": "1-kalender.jpg", "route": "#/kalender", "viewport": [1280, 800], "note": "The month as a calendar of daily balances, the dip in brick red, with the balance line above it." },
+    { "file": "2-tagihan.jpg", "route": "#/tagihan", "viewport": [1280, 800], "note": "Every bill with its editable date and the warning naming the rent as the cause of the dip." },
+    { "file": "3-skenario.jpg", "route": "#/skenario", "viewport": [1280, 800], "note": "Scenario test with the freelance fee 7 days late applied, compared against the plan." },
+    { "file": "4-kalender-phone.jpg", "route": "#/kalender", "viewport": [390, 844], "note": "The calendar at a phone's size." }
+  ]
+}
